@@ -1,0 +1,28 @@
+services:
+  freellmapi:
+    image: ghcr.io/tashfeenahmed/freellmapi:latest
+    container_name: dem-ai-freellmapi
+    restart: unless-stopped
+    environment:
+      PORT: "3001"
+      ENCRYPTION_KEY: ${ENCRYPTION_KEY:?Set ENCRYPTION_KEY in .env}
+    ports:
+      # Loopback-only by default. Do not change to 0.0.0.0 until
+      # a secure HTTPS/access-control layer and firewall are configured.
+      - "${HOST_BIND:-127.0.0.1}:${HOST_PORT:-3001}:3001"
+    volumes:
+      - freellmapi-data:/app/server/data
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:3001/').then(r => process.exit(r.ok || r.status < 500 ? 0 : 1)).catch(() => process.exit(1))"
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+volumes:
+  freellmapi-data:
+    name: dem-ai-freellmapi-data
