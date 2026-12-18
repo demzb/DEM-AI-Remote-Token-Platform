@@ -1,0 +1,30 @@
+# DEM AI Remote Token Platform
+
+A self-hosted AI API gateway and remote token management platform.
+
+This project provides deployment infrastructure for running FreeLLMAPI on a remote Linux server using Docker.
+
+## Objectives
+
+- 24/7 remote AI API availability, subject to hosting uptime.
+- Docker-based deployment.
+- Persistent database storage.
+- Secure API authentication.
+- Integration with AI-powered applications.
+- Centralised AI model access.
+
+## Technology
+
+- Ubuntu Linux
+- Docker and Docker Compose
+- FreeLLMAPI
+- SQLite
+- OpenAI-compatible API
+
+## Maintainer
+
+DEM AI — demzb
+
+## Licence
+
+MIT License for original project files. Third-party software retains its respective licence.
